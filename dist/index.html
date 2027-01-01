@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09172b">
+<meta name="referrer" content="no-referrer">
+<title>O mundo que te desejo · 2027</title>
+<meta name="description" content="Uma carta guarda um mundo inteiro. Abra para ver o primeiro amanhecer de 2027.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="O mundo que te desejo · 2027">
+<meta property="og:description" content="Uma carta para você abrir no primeiro amanhecer de 2027.">
+<meta property="og:image" content="https://vitorcomc.com.br/feliz2027/assets/amanhecer.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Um envelope marfim com um sol gravado em lacre dourado.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/sol.svg">
+<link rel="preload" href="assets/letra.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/italico.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fibra.webp" as="image">
+<link rel="preload" href="assets/lacre.webp" as="image">
+<link rel="stylesheet" href="carta.css">
+<script src="carta.js" defer></script>
+</head>
+<body data-mode="waiting" data-preparing>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+ <symbol id="spark" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 0Q17 15 30 16Q17 17 16 32Q15 17 2 16Q15 15 16 0Z"/></symbol>
+ <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM15.7 8.5a5 5 0 010 7M18.6 5a9 9 0 010 14"/></symbol>
+ <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9l6 6m0-6-6 6"/></symbol>
+ <symbol id="hold" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="2.7"/></symbol>
+ <symbol id="continue" viewBox="0 0 24 24"><path d="M7 4l12 8L7 20Z"/></symbol>
+ <symbol id="repeat" viewBox="0 0 24 24"><path d="M4 11a8 8 0 118 9 8.1 8.1 0 01-6-2.8M4 5v6h6"/></symbol>
+</defs></svg>
+<img id="fiber" src="assets/fibra.webp" hidden alt="">
+<main id="stage">
+ <div class="night" aria-hidden="true"><div class="orbit"><svg viewBox="0 0 100 100" fill="none">
+  <g stroke="#dfa65c" stroke-width=".085">
+   <circle cx="50" cy="50" r="44" stroke-dasharray=".11 .6"/>
+   <circle cx="50" cy="50" r="45"/>
+   <circle cx="50" cy="50" r="49.5" opacity=".48"/>
+   <ellipse cx="50" cy="50" rx="55" ry="30" transform="rotate(-31 50 50)" opacity=".65"/>
+   <ellipse cx="50" cy="50" rx="56" ry="29" transform="rotate(36 50 50)" opacity=".48"/>
+  </g>
+  <g fill="#ebbc74"><circle cx="14" cy="23" r=".32"/><circle cx="86" cy="77" r=".37"/><circle cx="8" cy="66" r=".34"/><circle cx="91" cy="31.4" r=".27"/></g>
+ </svg></div><div id="stars"></div></div>
+ <canvas aria-hidden="true" id="world" hidden width="1" height="1"></canvas>
+ <header id="heading">
+  <div class="date"><svg><use href="#spark"/></svg>2027<svg><use href="#spark"/></svg></div>
+  <h1>O mundo <em>que te desejo</em></h1>
+ </header>
+ <section id="invitation" aria-label="Envelope">
+  <button id="envelope" disabled type="button" aria-label="Abrir a carta">
+   <span class="piece back paper"></span>
+   <span class="glow"></span>
+   <span id="insert" aria-hidden="true"><span class="jacket paper"></span></span>
+   <span class="sleeve">
+    <span class="piece left paper"></span>
+    <span class="piece right paper"></span>
+    <span class="face"><span class="piece lower paper"><img class="engraving" src="assets/vale.svg" alt=""></span></span>
+   </span>
+   <span class="lid">
+    <span class="piece inside paper"><svg class="edging" viewBox="0 0 1000 620" aria-hidden="true"><path d="M9 0L483 305Q500 317 517 305L991 0"/></svg></span>
+    <span class="piece outside paper">
+     <svg class="edging" viewBox="0 0 1000 620" aria-hidden="true">
+      <path d="M8 0L483 305Q500 317 517 305L992 0M27 0L482 292Q500 304 518 292L973 0"/>
+     </svg>
+     <span class="legend"><span class="dedication" id="to">Para você</span></span>
+    </span>
+    <img class="seal" src="assets/lacre.webp" alt="" draggable="false">
+   </span>
+  </button>
+ </section>
+ <div id="openPanel">
+  <button class="open" id="open" type="button" disabled><svg aria-hidden="true"><use href="#spark"/></svg><span>Toque para abrir</span></button>
+  <p class="from">De <i>Victor Alexandre</i></p>
+ </div>
+ <template id="front"><span class="jacket paper">
+    <span class="rim"></span><span class="aureole"><i></i><i></i><i></i></span>
+    <span class="nova"><svg><use href="#spark"/></svg></span>
+    <span class="cut" aria-hidden="true"><svg viewBox="0 0 400 150" fill="currentColor" stroke="#c08c41" stroke-width=".64">
+    <path d="M0 150V107L20 85 40 107V95L66 70 92 95V60L107 37 122 60V93L141 79 163 93V76L177 62 191 76V91L217 66 243 91V56L259 24 275 56V95L301 76 327 95V110L342 89 357 110V103L377 82 400 103V150Z"/>
+    <path d="M0 150V128L28 112 51 128V117L78 93 105 117V124L134 102 163 124 188 102 213 124V112L234 94 255 112V115L286 91 317 115V126L352 107 388 126V117L400 109V150Z"/>
+    <g fill="#d19548"><circle cx="259" cy="65" r="8"/><circle cx="107" cy="72" r="7"/>
+     <path d="M247 82h5v10h-5zM258 82h5v10h-5zM269 82h4v10h-4zM44 101h6v9h-6zM55 101h6v9h-6zM115 102h7v11h-7zM280 112h6v11h-6zM293 112h6v11h-6zM215 93h7v11h-7z"/>
+    </g></svg></span>
+    <span class="groove"></span>
+   </span></template>
+ <div id="binding" hidden aria-hidden="true"><div class="jacket paper"></div><div class="verso paper"></div></div>
+ <section id="finale" aria-label="Cartão aberto">
+  <div id="card">
+   <div class="mini"><img src="assets/cidade.webp" alt="O sol nasce atrás de 2027 e ilumina uma cidade de papel recortado, sobre um canal atravessado por uma ponte."></div>
+   <div id="leaf">
+    <article class="paper" id="letter" tabindex="-1">
+     <div id="words">
+      <div class="ornament" aria-hidden="true"><svg><use href="#spark"/></svg></div>
+      <p id="message"><span id="address"></span><span id="wish">Que 2027 te leve a lugares que você ainda nem imagina, sem te afastar daquilo que realmente importa. Que seja um ano bonito de viver.</span></p>
+      <h2>Feliz Ano Novo!</h2>
+      <p class="signature">Victor Alexandre</p>
+     </div>
+    </article>
+   </div>
+  </div>
+ </section>
+ <aside id="controls" aria-label="Reprodução">
+  <button type="button" id="play" class="tool" aria-label="Reproduzir carta" disabled><svg aria-hidden="true"><use href="#continue"/></svg></button>
+  <button type="button" id="sound" class="tool" aria-label="Silenciar som"><svg aria-hidden="true"><use href="#volume"/></svg><span hidden>Clique aqui para ativar o som</span></button>
+ </aside>
+ <div id="progress" aria-hidden="true"><span></span></div>
+ <span class="sr" id="status" role="status" aria-live="polite"></span>
+</main>
+<audio id="score" preload="auto" src="assets/amanhecer.mp3" playsinline></audio>
+<noscript><style>body[data-preparing] #stage{display:block}#controls,#invitation,#heading,#openPanel,#progress{display:none!important}#finale{visibility:visible!important;overflow:auto!important;pointer-events:auto!important}.mini img{opacity:1!important}</style></noscript>
+</body>
+</html>

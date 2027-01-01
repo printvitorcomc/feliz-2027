@@ -1,0 +1,14 @@
+{
+  "name": "o-mundo-que-te-desejo",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "build": "bash montar.sh",
+    "test": "node src/verificar.cjs && node src/testar.mjs"
+  },
+  "devDependencies": {
+    "three": "0.180.0",
+    "esbuild": "0.28.2",
+    "@napi-rs/canvas": "1.2.1"
+  }
+}
