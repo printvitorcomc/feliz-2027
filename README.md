@@ -17,7 +17,7 @@ Uma carta de Ano Novo que se transforma em uma pequena cidade de papel. Uma expe
 
 - Envelope 3D, dobraduras e uma cidade que ganha vida do anoitecer ao amanhecer.
 - Canvas, Three.js e WebAssembly (C), com trilha original e efeitos sonoros.
-- Personalização opcional por links opacos e registros AES-256-GCM; sem login, banco de dados ou lista de destinatários.
+- Personalização por nome no fragmento do URL, além de suporte a links opacos cifrados (AES-256-GCM); sem login ou lista pública de destinatários.
 - Reprodução, controle de som e alternativa com movimento reduzido.
 
 ## Rode localmente
@@ -51,7 +51,9 @@ Para recompilar o módulo C, use Zig 0.14.1 com `WASM=1 npm run build`. Para reg
 
 ## Personalização
 
-Use apenas nomes de exibição, em um JSON local fora do projeto:
+O formato legível é `https://seu-dominio.com/#nome-sobrenome-42`. A carta exibe o primeiro nome, com a acentuação fornecida. O fragmento é interpretado no navegador, sem enviar o nome ao servidor. Os dois dígitos são apenas um identificador; não são senha ou controle de acesso. Não é preciso cadastrar destinatários.
+
+Para personalização cifrada opcional, use apenas nomes de exibição, em um JSON local fora do projeto:
 
 ```bash
 node src/preparar-lote.mjs https://seu-dominio.com/ ../lote-privado < ../nomes.json

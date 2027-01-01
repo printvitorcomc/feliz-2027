@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {clean,seal,unseal} from './privacidade.mjs';
+import {clean,seal,unseal,namedDisplay} from './privacidade.mjs';
 import {readFileSync, readdirSync} from 'node:fs';
 assert.equal(clean('A\u0301urea Íris'), 'Áurea Íris');
 assert.equal(clean('W'.repeat(120)).length,120);
@@ -12,6 +12,12 @@ for (const no of ['','#texto','#1234','#fio=outra','#%ZZ']) {
  const invalid=await unseal(no,async()=>{called=true});
  assert.equal(invalid,'');assert.equal(called,false)
 }
+assert.equal(namedDisplay('#maria-da-silva-37'),'Maria');
+assert.equal(namedDisplay('#jos%C3%A9-pessoa-28'),'José');
+assert.equal(namedDisplay('#vovó-10'),'Vovó');
+assert.equal(namedDisplay('#vovo-11'),'Vovo');
+assert.equal(namedDisplay('#nome-01'),'Nome');
+for(const bad of ['#nome-1','#nome-101','#nome-xx','#<script>-12','#nome-12/','#%ZZ','#nome-12?x'])assert.equal(namedDisplay(bad),'');
 // Verifica a personalização sem utilizar qualquer destinatário real.
 const name='Pessoa Exemplo';
 const {id,token,packet}=await seal(name);

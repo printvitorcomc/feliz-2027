@@ -1,5 +1,5 @@
-// A única informação do fragmento é uma chave aleatória de 32 bytes.
-// O nome do arquivo é derivado da chave. A chave não participa da requisição.
+// Links legíveis são interpretados localmente. O formato cifrado legado continua válido.
+// Fragmentos não fazem parte da requisição HTTP.
 const encoder=new TextEncoder();
 const tag=encoder.encode("carta-2027/v2");
 export function clean(value){
@@ -36,7 +36,18 @@ export async function unseal(fragment,getBytes){
   return clean(n)===n?n:''
  }catch{return ''}
 }
+// Convenção: #nome-sobrenome-XX. O ID é apenas um identificador, não uma senha.
+export function namedDisplay(fragment){
+ if(typeof fragment!=='string'||fragment.length>600)return '';
+ let slug;try{slug=decodeURIComponent(fragment).normalize('NFC')}catch{return ''}
+ const m=/^#([\p{L}\p{M}]+(?:-[\p{L}\p{M}]+)*)-([0-9]{2})$/u.exec(slug);
+ if(!m||Array.from(m[1]).length>120)return '';
+ const first=m[1].split('-')[0].toLocaleLowerCase('pt-BR');
+ return first[0].toLocaleUpperCase('pt-BR')+first.slice(1)
+}
 export async function resolveDisplay(fragment){
+ const named=namedDisplay(fragment);
+ if(named)return named;
  return unseal(fragment,async id=>{
   const demo=document.getElementById('demo');
   if(demo&&demo.dataset.record===id)return Uint8Array.from(atob(demo.textContent.trim()),c=>c.charCodeAt(0));
