@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {clean,unseal} from './privacidade.mjs';
+import {clean,seal,unseal} from './privacidade.mjs';
 import {readFileSync, readdirSync} from 'node:fs';
 assert.equal(clean('A\u0301urea Íris'), 'Áurea Íris');
 assert.equal(clean('W'.repeat(120)).length,120);
@@ -12,6 +12,17 @@ for (const no of ['','#texto','#1234','#fio=outra','#%ZZ']) {
  const invalid=await unseal(no,async()=>{called=true});
  assert.equal(invalid,'');assert.equal(called,false)
 }
+// Verifica a personalização sem utilizar qualquer destinatário real.
+const name='Pessoa Exemplo';
+const {id,token,packet}=await seal(name);
+assert.equal(packet.length,540);
+assert.equal(await unseal('#'+token,async key=>key===id?packet:null),name);
+const modified=packet.slice();modified[20]^=1;
+assert.equal(await unseal('#'+token,async()=>modified),'');
+const other=await seal(name);
+assert.notEqual(token,other.token);
+assert.notEqual(id,other.id);
+assert.equal(await unseal('#'+other.token,async()=>packet),'');
 const dist=new URL('../dist/',import.meta.url);
 const files=readdirSync(dist);
 assert.equal(files.includes('PRIVADO.json'),false);

@@ -2,7 +2,16 @@
 
 Uma carta de Ano Novo que se transforma em uma pequena cidade de papel. Uma experiência interativa, pensada para mobile e compartilhamento por mensagem.
 
-**[Abra a carta](https://vitorcomc.com.br/feliz2027/)** · Victor Alexandre
+**[Experimente a carta ao vivo ↗](https://vitorcomc.com.br/feliz2027/)** · Victor Alexandre
+
+<p align="center">
+  <img src="docs/preview/01-capa.jpg" width="23%" alt="Envelope com lacre dourado na capa do cartão">
+  <img src="docs/preview/02-abertura.jpg" width="23%" alt="Envelope aberto revelando a carta de papel">
+  <img src="docs/preview/03-amanhecer.jpg" width="23%" alt="Amanhecer dourado sobre a cidade em miniatura e os algarismos 2027">
+  <img src="docs/preview/04-mensagem.jpg" width="23%" alt="Cidade pop-up e mensagem final assinada">
+</p>
+
+<p align="center"><sub>Capa · Abertura · Amanhecer · Mensagem</sub></p>
 
 ## O que há por dentro
 
@@ -22,7 +31,7 @@ Abra http://localhost:8080. O site pronto está em `dist/`, sem instalação.
 Para editar a animação, use Node.js 22+ e Bash:
 
 ```bash
-npm install
+npm ci
 npm run build
 npm test
 ```
@@ -36,6 +45,7 @@ npm test
 | `src/papel.c` | Renderização em WebAssembly |
 | `src/privacidade.mjs` | Personalização criptografada |
 | `dist/` | Site estático pronto para publicar |
+| `docs/preview/` | Capturas da experiência real |
 
 Para recompilar o módulo C, use Zig 0.14.1 com `WASM=1 npm run build`. Para regenerar texturas, instale Pillow, NumPy e SciPy e execute `PAPEL=1 npm run build`.
 
