@@ -51,7 +51,7 @@ Para recompilar o módulo C, use Zig 0.14.1 com `WASM=1 npm run build`. Para reg
 
 ## Personalização
 
-O formato legível é `https://seu-dominio.com/#nome-sobrenome-42`. A carta exibe o primeiro nome, com a acentuação fornecida. O fragmento é interpretado no navegador, sem enviar o nome ao servidor. Os dois dígitos são apenas um identificador; não são senha ou controle de acesso. Não é preciso cadastrar destinatários.
+O formato legível é `https://seu-dominio.com/#nome-sobrenome-42`. A carta exibe o primeiro nome, com a acentuação fornecida. O fragmento é interpretado no navegador, sem enviar o nome ao servidor. Os dois dígitos são apenas um identificador; não são senha ou controle de acesso. Não é preciso cadastrar destinatários. Opcionalmente, o operador pode publicar um `aliases.json` com registros cifrados de vocativos personalizados, sem incluir a lista de destinatários no repositório. Como o link legível é previsível, esses registros não são um mecanismo de controle de acesso.
 
 Para personalização cifrada opcional, use apenas nomes de exibição, em um JSON local fora do projeto:
 

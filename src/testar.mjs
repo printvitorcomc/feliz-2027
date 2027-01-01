@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {clean,seal,unseal,namedDisplay} from './privacidade.mjs';
+import {clean,seal,unseal,namedDisplay,sealNamedAlias,readNamedAlias} from './privacidade.mjs';
 import {readFileSync, readdirSync} from 'node:fs';
 assert.equal(clean('A\u0301urea Íris'), 'Áurea Íris');
 assert.equal(clean('W'.repeat(120)).length,120);
@@ -18,6 +18,11 @@ assert.equal(namedDisplay('#vovó-10'),'Vovó');
 assert.equal(namedDisplay('#vovo-11'),'Vovo');
 assert.equal(namedDisplay('#nome-01'),'Nome');
 for(const bad of ['#nome-1','#nome-101','#nome-xx','#<script>-12','#nome-12/','#%ZZ','#nome-12?x'])assert.equal(namedDisplay(bad),'');
+const override=await sealNamedAlias('#pessoa-exemplo-42','Querida');
+const manifest={[override.id]:override.record};
+assert.equal(await readNamedAlias('#pessoa-exemplo-42',manifest),'Querida');
+assert.equal(await readNamedAlias('#pessoa-exemplo-43',manifest),'');
+assert.equal(await readNamedAlias('#%70essoa-exemplo-42',manifest),'Querida');
 // Verifica a personalização sem utilizar qualquer destinatário real.
 const name='Pessoa Exemplo';
 const {id,token,packet}=await seal(name);

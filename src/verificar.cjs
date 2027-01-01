@@ -9,7 +9,7 @@ for(const [,file] of (doc+css).matchAll(/(?:href=|src=|url\()"([^"]+)"/g)){
  assert(!/^https?:/i.test(file),'Recurso de rede');
  assert(fs.statSync('dist/'+file).size>0,file)
 }
-for(const file of fs.readdirSync('dist'))assert(['assets','index.html','carta.css','carta.js','licencas','cartas'].includes(file),'Arquivo não previsto na pasta pública — '+file);
+for(const file of fs.readdirSync('dist'))assert(['assets','aliases.json','index.html','carta.css','carta.js','licencas','cartas'].includes(file),'Arquivo não previsto na pasta pública — '+file);
 assert(WebAssembly.validate(fs.readFileSync('dist/assets/papel.wasm')));
 assert(fs.statSync('dist/assets/cidade.webp').size>20000);
 assert(fs.statSync('dist/assets/amanhecer.mp3').size>100000);
